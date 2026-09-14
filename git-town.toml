@@ -1,0 +1,6 @@
+#:schema https://raw.githubusercontent.com/git-town/git-town/refs/heads/main/docs/git-town.schema.json
+[branches]
+main = "main"
+
+[hosting]
+forge-type = "github"
