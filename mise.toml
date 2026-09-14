@@ -1,10 +1,14 @@
+[env]
+SITE_URL = "https://zifeo.com"
+
 [tools]
 node = "24.21.0"
 pnpm = "11.5.2"
 prek = "0.5.2"
 
-[env]
-_.path = ["{{config_root}}/node_modules/.bin"]
+[hooks]
+enter = "prek install"
+postinstall = "prek install"
 
 [tasks.install]
 alias = "i"
@@ -30,10 +34,6 @@ alias = "l"
 description = "Run ESLint"
 run = "pnpm lint"
 depends = ["install"]
-
-[tasks.hooks]
-description = "Install git hooks with prek"
-run = "prek install"
 
 [tasks.check]
 description = "Run prek on all files"

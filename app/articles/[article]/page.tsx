@@ -7,7 +7,7 @@ import {
 export const dynamic = "force-static";
 
 export async function generateStaticParams() {
-  const articles = await loadAllArticles({ onlyPublished: false });
+  const articles = await loadAllArticles();
 
   return articles.map(({ slug }) => ({
     article: slug,
@@ -22,6 +22,15 @@ export async function generateMetadata({ params }: ArticleParams) {
   return {
     title,
     description,
+    alternates: {
+      canonical: `/articles/${article}`,
+    },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `/articles/${article}`,
+    },
   };
 }
 

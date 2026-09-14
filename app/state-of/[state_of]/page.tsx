@@ -7,7 +7,7 @@ import {
 export const dynamic = "force-static";
 
 export async function generateStaticParams() {
-  const stateOf = await loadAllStateOf({ onlyPublished: false });
+  const stateOf = await loadAllStateOf();
 
   return stateOf.map(({ slug }) => ({
     state_of: slug,
@@ -22,6 +22,15 @@ export async function generateMetadata({ params }: StateOfParams) {
   return {
     title,
     description,
+    alternates: {
+      canonical: `/state-of/${state_of}`,
+    },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `/state-of/${state_of}`,
+    },
   };
 }
 

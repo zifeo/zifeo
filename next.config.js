@@ -1,3 +1,7 @@
+if (!process.env.SITE_URL) {
+  throw new Error("SITE_URL is not set");
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",

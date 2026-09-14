@@ -2,7 +2,11 @@ import "./globals.css";
 import { Nunito } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { loadSiteDescription } from "@/content/description";
+import {
+  loadSiteBadge,
+  loadSiteDescription,
+} from "@/content/description";
+import { siteUrl } from "@/env";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -10,10 +14,62 @@ const nunito = Nunito({
   display: "swap",
 });
 
+const description = loadSiteDescription();
+
 export const metadata = {
-  title: "Teo Stocco",
-  description: loadSiteDescription(),
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Teo Stocco",
+    template: "%s | Teo Stocco",
+  },
+  description,
+  authors: [{ name: "Teo Stocco", url: siteUrl }],
+  creator: "Teo Stocco",
+  alternates: {
+    canonical: "/",
+    types: {
+      "text/plain": "/llms.txt",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  openGraph: {
+    type: "profile",
+    locale: "en",
+    url: siteUrl,
+    siteName: "Teo Stocco",
+    title: "Teo Stocco",
+    description,
+  },
 };
+
+function JsonLd() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Teo Stocco",
+    url: siteUrl,
+    jobTitle: loadSiteBadge(),
+    description,
+    sameAs: [
+      "https://github.com/zifeo",
+      "https://linkedin.com/in/zifeo",
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
+  );
+}
 
 export default function RootLayout({
   children,
@@ -23,6 +79,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${nunito.className} bg-white flex flex-col gap-16`}>
+        <JsonLd />
         <Header />
         {children}
         <Footer />
