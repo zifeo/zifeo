@@ -1,0 +1,20 @@
+# Teo Stocco
+
+> Chief Technology Officer. I build teams, agents and systems that compound. MSc in Data Science and Computational Neuroscience from EPFL.
+
+Published writing on architecture, agents, Kubernetes, and systems. This file is the map. The HTML pages are the source.
+
+## Articles
+
+- [The agentic ladder](https://zifeo.com/articles/260614-the-agentic-ladder): AI maturity curve: from conventional help to synthetic workflows.
+- [Bounded MCPs: minimizing noise, maximizing agency](https://zifeo.com/articles/260104-bounded-model-context-protocol): How to deploy a secure, project-specific agentic interface.
+- [Low-cost Kubernetes cluster on Infomaniak](https://zifeo.com/articles/230617-low-cost-k8s): How to deploy k8s on a $30.— monthly budget or less.
+
+## State of
+
+- [Getting started](https://zifeo.com/state-of/getting-started): Set of articles to get started with various tools or technologies.
+- [Kubernetes](https://zifeo.com/state-of/kubernetes): This is a set of Kubernetes tools selected for their efficiency and their practicality.
+
+## Optional
+
+- [Sitemap](https://zifeo.com/sitemap.xml): machine index of every published URL.

@@ -6,4 +6,4 @@
 :HL["230617-low-cost-k8s/horizon-welcome.png","image"]
 :HL["230617-low-cost-k8s/horizon-instances.png","image"]
 :HL["230617-low-cost-k8s/architecture.drawio.svg","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"articles","param":null,"prefetchHints":4192,"slots":{"children":{"name":"article","param":{"type":"d","key":"230617-low-cost-k8s","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"AwsSXp_QRlb7zr7Y93cOK"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"articles","param":null,"prefetchHints":4192,"slots":{"children":{"name":"article","param":{"type":"d","key":"230617-low-cost-k8s","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"FikkKF1w_8gP8srC5LlE_"}

@@ -1,4 +1,0 @@
-:HL["/_next/static/chunks/1mxq0jfps_l96.css","style"]
-:HL["/_next/static/chunks/1dfnlg_8ye3bi.css","style"]
-:HL["/_next/static/media/07454f8ad8aaac57-s.p.2kjei9psvcorz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"state-of","param":null,"prefetchHints":4192,"slots":{"children":{"name":"state_of","param":{"type":"d","key":"agents","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"AwsSXp_QRlb7zr7Y93cOK"}
