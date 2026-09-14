@@ -93,12 +93,6 @@ export const projects = [
       "Declarative API development platform. Build serverless backends with zero-trust and less code, no matter where and how your (legacy) systems are.",
   },
   {
-    name: "Whiz",
-    url: "https://github.com/zifeo/whiz",
-    headline:
-      "Modern DAG/tasks runner for multi-platform monorepos with live reloading, env management, pipes, and more in a tabbed view.",
-  },
-  {
     name: "Lade",
     url: "https://github.com/zifeo/lade",
     headline:
@@ -109,12 +103,6 @@ export const projects = [
     url: "https://github.com/zifeo/dataconf",
     headline:
       "Simple dataclasses configuration management for Python with hocon/json/yaml/properties/env-vars/dict/cli support.",
-  },
-  {
-    name: "Ghjk",
-    url: "https://github.com/metatypedev/ghjk",
-    headline:
-      "Ghjk is a programmable runtime manager and an attempt at a successor for asdf.",
   },
   {
     name: "Terraform OpenStack RKE2",
@@ -134,9 +122,5 @@ export const platforms = [
   {
     name: "GitHub",
     url: "https://github.com/zifeo",
-  },
-  {
-    name: "Twitter",
-    url: "https://twitter.com/zifeo",
   },
 ];

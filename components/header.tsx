@@ -1,6 +1,7 @@
 import { Platforms } from "./platforms";
 import Link from "next/link";
 import { ExportedImage } from "./img";
+import { loadSiteBadge } from "@/content/description";
 
 export function Header() {
   return (
@@ -21,7 +22,7 @@ export function Header() {
           <Link href="/">
             <h1>Teo Stocco</h1>
           </Link>
-          <p>Chief Technology Officer</p>
+          <p>{loadSiteBadge()}</p>
           <Platforms />
         </div>
       </div>

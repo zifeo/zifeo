@@ -168,4 +168,27 @@
   .footnotes ol {
     @apply !mt-0;
   }
+
+  section[data-footnotes] li,
+  section[data-footnotes] p,
+  section[data-footnotes] a,
+  .footnotes li,
+  .footnotes p,
+  .footnotes a {
+    color: rgb(113 113 122) !important;
+    font-size: 0.8125rem !important;
+    font-weight: 300 !important;
+    line-height: 1.25rem !important;
+  }
+
+  section[data-footnotes] li::marker,
+  .footnotes li::marker {
+    @apply text-zinc-400 font-light;
+    font-size: 1em;
+  }
+
+  section[data-footnotes] a[data-footnote-backref],
+  .footnotes a[data-footnote-backref] {
+    font-size: 0.5625rem !important;
+  }
 }

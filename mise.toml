@@ -1,0 +1,41 @@
+[tools]
+node = "24.21.0"
+pnpm = "11.5.2"
+prek = "0.5.2"
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.install]
+alias = "i"
+description = "Install pnpm dependencies"
+run = "pnpm install"
+sources = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "mise.toml"]
+outputs = ["node_modules/.pnpm/lock.yaml"]
+
+[tasks.dev]
+alias = "d"
+description = "Start the Next.js dev server"
+run = "pnpm dev"
+depends = ["install"]
+
+[tasks.build]
+alias = "b"
+description = "Production static export"
+run = "pnpm build"
+depends = ["install"]
+
+[tasks.lint]
+alias = "l"
+description = "Run ESLint"
+run = "pnpm lint"
+depends = ["install"]
+
+[tasks.hooks]
+description = "Install git hooks with prek"
+run = "prek install"
+
+[tasks.check]
+description = "Run prek on all files"
+run = "prek run --all-files"
+depends = ["install"]

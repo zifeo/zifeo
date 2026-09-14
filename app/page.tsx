@@ -90,11 +90,6 @@ function Projects() {
 }
 
 export const dynamic = "force-static";
-export const metadata = {
-  title: "Teo Stocco",
-  description:
-    "Hey there, I'm Teo and occasionally write articles & states of knowledge about technology, engineering and systems of all kinds.",
-};
 
 export default async function Home() {
   const articles = await loadAllArticles();

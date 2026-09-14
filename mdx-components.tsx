@@ -15,7 +15,15 @@ import slugify from "slugify";
 
 function anchorTitle(h: string, hasSlug: boolean) {
   const Title = `${h}`;
-  return ({ children, ...props }: any) => {
+  const Heading = ({ children, ...props }: any) => {
+    if (props.id === "footnote-label") {
+      return (
+        <span id={props.id} className="sr-only">
+          References
+        </span>
+      );
+    }
+
     if (!hasSlug) {
       return <Title {...props}>{children}</Title>;
     }
@@ -35,15 +43,31 @@ function anchorTitle(h: string, hasSlug: boolean) {
       </Title>
     );
   };
+  Heading.displayName = `AnchorTitle(${h})`;
+  return Heading;
 }
 
 const components = {
   h1: anchorTitle("h2", false),
   h2: anchorTitle("h3", true),
   h3: anchorTitle("h4", true),
+  a: ({ href, ...props }: any) => {
+    const external =
+      typeof href === "string" &&
+      (href.startsWith("https://") || href.startsWith("http://"));
+
+    return (
+      <a
+        href={href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        {...props}
+      />
+    );
+  },
   ul: (props: any) => <ul className="list-disc ml-4 mt-4" {...props} />,
   ol: (props: any) => <ol className="list-decimal ml-4 mt-4" {...props} />,
-  // eslint-disable-next-line jsx-a11y/alt-text
+
   img: (props: any) => <ExportedImage {...props} />,
 };
 
