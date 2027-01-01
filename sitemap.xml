@@ -1,4 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<sitemap><loc>https://zifeo.com/sitemap-0.xml</loc></sitemap>
-</sitemapindex>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://zifeo.com</loc>
+</url>
+<url>
+<loc>https://zifeo.com/articles/260614-the-agentic-ladder</loc>
+<lastmod>2026-06-14</lastmod>
+</url>
+<url>
+<loc>https://zifeo.com/articles/260104-bounded-model-context-protocol</loc>
+<lastmod>2026-01-04</lastmod>
+</url>
+<url>
+<loc>https://zifeo.com/articles/230617-low-cost-k8s</loc>
+<lastmod>2023-06-17</lastmod>
+</url>
+<url>
+<loc>https://zifeo.com/state-of/getting-started</loc>
+<lastmod>2025-11-01</lastmod>
+</url>
+<url>
+<loc>https://zifeo.com/state-of/kubernetes</loc>
+<lastmod>2023-06-30</lastmod>
+</url>
+<url>
+<loc>https://zifeo.com/llms.txt</loc>
+</url>
+</urlset>

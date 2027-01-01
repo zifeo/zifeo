@@ -1,11 +1,5 @@
-# *
-User-agent: *
+User-Agent: *
 Allow: /
 
-# Host
 Host: https://zifeo.com
-
-# Sitemaps
 Sitemap: https://zifeo.com/sitemap.xml
-
-# https://zifeo.com/llms.txt

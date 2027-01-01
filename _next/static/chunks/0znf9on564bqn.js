@@ -1,0 +1,7 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,94933,a=>{"use strict";var b=a.i(10178),c=a.i(38762);let d=`
+mutation signUp($email: String!) {
+  newsletterSignUp(email: $email) {
+    id
+  }
+}
+`;a.s(["Newsletter",0,function(){let[a,e]=(0,c.useState)(""),[f,g]=(0,c.useState)(""),h=(0,c.useCallback)(async b=>{b.preventDefault();let{errors:c,data:e}=await fetch("https://api.zifeo.com/zifeo",{method:"POST",body:JSON.stringify({query:d,variables:{email:a}})}).then(a=>a.json());if(c)return void g("Something went wrong, try again later! 🤔");let{newsletterSignUp:f}=e;f?.id?g("Successfully signed up! Thank you! 🎉"):g("Already signed up! Thank you! 🙌")},[a]);return(0,b.jsxs)("div",{className:"flex items-center gap-2 flex-col",children:[(0,b.jsx)("p",{children:"Get an email for new updates, nothing more!"}),f?(0,b.jsx)("p",{children:f}):(0,b.jsxs)("form",{className:"border-zinc-500 border rounded-md overflow-hidden grid grid-cols-5",onSubmit:h,children:[(0,b.jsx)("input",{type:"email",required:!0,placeholder:"Your email",value:a,onChange:a=>e(a.target.value),className:"px-2 py-1 outline-none col-span-3"}),(0,b.jsx)("input",{type:"submit",value:"Subscribe",className:"px-2 py-1 cursor-pointer bg-zinc-500 text-white rounded-l-md hover:bg-zinc-700 transition duration-200 ease-in-out col-span-2"})]})]})}])}]);
