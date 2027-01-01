@@ -1,3 +1,7 @@
 allowBuilds:
   sharp: true
-  unrs-resolver: true
+catalog:
+  katex: ^0.19.6
+# rehype-katex pins an older katex whose markup must match the imported stylesheet
+overrides:
+  katex: "catalog:"

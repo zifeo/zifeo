@@ -5,12 +5,15 @@ import { siteUrl } from "@/env";
 export const dynamic = "force-static";
 
 function links(
-  pages: { frontmatter: { title: string; description: string }; path: string }[]
+  pages: {
+    frontmatter: { title: string; description: string };
+    path: string;
+  }[],
 ) {
   return pages
     .map(
       ({ frontmatter, path }) =>
-        `- [${frontmatter.title}](${siteUrl}${path}): ${frontmatter.description}`
+        `- [${frontmatter.title}](${siteUrl}${path}): ${frontmatter.description}`,
     )
     .join("\n");
 }

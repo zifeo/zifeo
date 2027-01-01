@@ -1,7 +1,7 @@
-import { Giscus } from "@/components/giscus";
-import { ArticleParams } from "../../../content/data";
 import { ContentBar } from "@/components/content_bar";
+import { Giscus } from "@/components/giscus";
 import { Newsletter } from "@/components/newsletter";
+import type { ArticleParams } from "../../../content/data";
 
 export default async function Layout({
   params,

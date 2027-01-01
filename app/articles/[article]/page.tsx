@@ -1,5 +1,5 @@
 import {
-  ArticleParams,
+  type ArticleParams,
   loadAllArticles,
   loadArticle,
 } from "../../../content/data";

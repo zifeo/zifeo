@@ -1,5 +1,5 @@
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 
 const HIDDEN_BADGE = /<!--\s*badge:\s*(.+?)\s*-->/;
 const HIDDEN_DESCRIPTION = /<!--\s*description:\s*(.+?)\s*-->/;
@@ -27,7 +27,7 @@ export function loadSiteDescription(): string {
   const source = readme();
   if (!GITHUB_BIO_REMINDER.test(source)) {
     throw new Error(
-      "README.md must remind to also update the GitHub profile bio"
+      "README.md must remind to also update the GitHub profile bio",
     );
   }
 

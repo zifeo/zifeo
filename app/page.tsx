@@ -1,21 +1,20 @@
+import fs from "node:fs/promises";
+import Link from "next/link";
 import { Fragment } from "react";
+import { renderMDX } from "@/mdx-components";
 import {
-  projects,
+  type FrontMatter,
+  type Item,
   loadAllArticles,
   loadAllStateOf,
-  FrontMatter,
-  Item,
+  projects,
 } from "../content/data";
-import Link from "next/link";
 
-import README from "@/README.md";
+async function About() {
+  const source = await fs.readFile("README.md", "utf-8");
+  const { content } = await renderMDX(source, "", "md");
 
-function About() {
-  return (
-    <div className="container content">
-      <README />
-    </div>
-  );
+  return <div className="container content">{content}</div>;
 }
 
 function Articles({ articles }: { articles: Item<FrontMatter>[] }) {

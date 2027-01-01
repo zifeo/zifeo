@@ -2,9 +2,9 @@
 SITE_URL = "https://zifeo.com"
 
 [tools]
-node = "24.21.0"
-pnpm = "11.5.2"
-prek = "0.5.2"
+node = "26.15.1"
+pnpm = "12.31.0"
+prek = "0.6.2"
 
 [hooks]
 enter = "prek install"
@@ -31,7 +31,7 @@ depends = ["install"]
 
 [tasks.lint]
 alias = "l"
-description = "Run ESLint"
+description = "Lint and format with Biome"
 run = "pnpm lint"
 depends = ["install"]
 

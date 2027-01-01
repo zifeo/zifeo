@@ -1,11 +1,8 @@
 import "./globals.css";
 import { Nunito } from "next/font/google";
-import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import {
-  loadSiteBadge,
-  loadSiteDescription,
-} from "@/content/description";
+import { Header } from "@/components/header";
+import { loadSiteBadge, loadSiteDescription } from "@/content/description";
 import { siteUrl } from "@/env";
 
 const nunito = Nunito({
@@ -57,15 +54,13 @@ function JsonLd() {
     url: siteUrl,
     jobTitle: loadSiteBadge(),
     description,
-    sameAs: [
-      "https://github.com/zifeo",
-      "https://linkedin.com/in/zifeo",
-    ],
+    sameAs: ["https://github.com/zifeo", "https://linkedin.com/in/zifeo"],
   };
 
   return (
     <script
       type="application/ld+json"
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from repository content only
       dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
     />
   );
