@@ -1,6 +1,6 @@
-import { Newsletter } from "@/components/newsletter";
-import { StateOfParams } from "../../../content/data";
 import { ContentBar } from "@/components/content_bar";
+import { Newsletter } from "@/components/newsletter";
+import type { StateOfParams } from "../../../content/data";
 
 export default async function Layout({
   params,

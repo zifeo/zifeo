@@ -1,7 +1,7 @@
-import { Platforms } from "./platforms";
 import Link from "next/link";
-import { ExportedImage } from "./img";
 import { loadSiteBadge } from "@/content/description";
+import { ExportedImage } from "./img";
+import { Platforms } from "./platforms";
 
 export function Header() {
   return (

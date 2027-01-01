@@ -1,7 +1,7 @@
 import {
-  StateOfParams,
   loadAllStateOf,
   loadStateOf,
+  type StateOfParams,
 } from "../../../content/data";
 
 export const dynamic = "force-static";

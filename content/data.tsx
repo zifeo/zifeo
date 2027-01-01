@@ -1,5 +1,5 @@
-import fs from "fs/promises";
-import path from "path";
+import fs from "node:fs/promises";
+import path from "node:path";
 import { renderMDX } from "@/mdx-components";
 
 // loaders
@@ -26,7 +26,7 @@ const load =
     const source = await fs.readFile(file, "utf-8");
     const { content: originalContent, frontmatter } = await renderMDX<T>(
       source,
-      prefix
+      prefix,
     );
 
     const content =
@@ -54,7 +54,7 @@ const loadAll =
     const loaded = await Promise.all(
       items
         .filter((a) => a.endsWith(".mdx") && !a.endsWith(".outline.mdx"))
-        .map((a) => load<T>(folder)(a.replace(/\.mdx$/, "")))
+        .map((a) => load<T>(folder)(a.replace(/\.mdx$/, ""))),
     );
     return loaded
       .filter((a) => !onlyPublished || a.frontmatter.draft !== true)

@@ -5,7 +5,7 @@ hooks = [
   { id = "end-of-file-fixer" },
   { id = "check-json" },
   { id = "check-toml" },
-  { id = "check-yaml" },
+  { id = "check-yaml", args = ["--allow-multiple-documents"] },
   { id = "check-merge-conflict" },
   { id = "check-added-large-files" },
 ]
@@ -14,9 +14,9 @@ hooks = [
 repo = "local"
 
 [[repos.hooks]]
-id = "eslint"
-name = "eslint"
+id = "biome"
+name = "biome"
 language = "system"
-entry = "pnpm exec eslint --fix"
-files = "\\.(js|jsx|mjs|ts|tsx)$"
+entry = "pnpm exec biome check --write --no-errors-on-unmatched"
+files = "\\.(js|jsx|mjs|ts|tsx|css|json)$"
 pass_filenames = true

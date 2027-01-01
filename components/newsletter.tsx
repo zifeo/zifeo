@@ -29,14 +29,14 @@ export function Newsletter() {
 
       const { newsletterSignUp } = data;
 
-      if (newsletterSignUp && newsletterSignUp.id) {
+      if (newsletterSignUp?.id) {
         setMessage("Successfully signed up! Thank you! 🎉");
         return;
       }
 
       setMessage("Already signed up! Thank you! 🙌");
     },
-    [email]
+    [email],
   );
   return (
     <div className="flex items-center gap-2 flex-col">

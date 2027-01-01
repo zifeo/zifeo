@@ -1,20 +1,22 @@
 import "katex/dist/katex.min.css";
 
-import type { MDXComponents } from "mdx/types";
-
-import { compileMDX } from "next-mdx-remote/rsc";
-import rehypePrettyCode from "rehype-pretty-code";
+import { evaluate } from "@mdx-js/mdx";
+import * as runtime from "react/jsx-runtime";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeSlug from "rehype-slug";
 import rehypeKatex from "rehype-katex";
-import remarkMath from "remark-math";
+import rehypePrettyCode from "rehype-pretty-code";
+import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
-import { ExportedImage } from "@/components/img";
-import { visit } from "unist-util-visit";
+import remarkMath from "remark-math";
 import slugify from "slugify";
+import { visit } from "unist-util-visit";
+import { VFile } from "vfile";
+import { matter } from "vfile-matter";
+import { ExportedImage } from "@/components/img";
 
 function anchorTitle(h: string, hasSlug: boolean) {
   const Title = `${h}`;
+  // biome-ignore lint/correctness/noComponentHookFactories: only called at module scope, so identities are stable
   const Heading = ({ children, ...props }: any) => {
     if (props.id === "footnote-label") {
       return (
@@ -83,33 +85,28 @@ const remarkImage: any = ({ prefix }: Record<string, unknown>) => {
   };
 };
 
-export async function renderMDX<T>(source: string, prefix: string) {
-  return compileMDX<T>({
-    source,
-    options: {
-      parseFrontmatter: true,
-      mdxOptions: {
-        remarkPlugins: [remarkMath, remarkGfm, [remarkImage, { prefix }]],
-        rehypePlugins: [
-          rehypeKatex as any,
-          rehypeSlug,
-          [rehypeAutolinkHeadings, { behaviour: "wrap" }],
-          [
-            rehypePrettyCode,
-            {
-              theme: "github-light",
-            },
-          ],
-        ],
-      },
-    },
-    components,
-  });
-}
+export async function renderMDX<T>(
+  source: string,
+  prefix: string,
+  format: "md" | "mdx" = "mdx",
+) {
+  const file = new VFile(source);
+  matter(file, { strip: true });
 
-export function useMDXComponents(originals: MDXComponents): MDXComponents {
+  const { default: Content } = await evaluate(file, {
+    ...runtime,
+    format,
+    remarkPlugins: [remarkMath, remarkGfm, [remarkImage, { prefix }]],
+    rehypePlugins: [
+      rehypeKatex,
+      rehypeSlug,
+      [rehypeAutolinkHeadings, { behaviour: "wrap" }],
+      [rehypePrettyCode, { theme: "github-light" }],
+    ],
+  });
+
   return {
-    ...originals,
-    ...components,
+    content: <Content components={components} />,
+    frontmatter: file.data.matter as T,
   };
 }

@@ -7,6 +7,7 @@ const nextConfig = {
   output: "export",
   reactStrictMode: true,
   agentRules: false,
+  experimental: { agentUpgrade: false },
   serverExternalPackages: ["shiki"],
   images: {
     loader: "custom",
@@ -24,10 +25,4 @@ const nextConfig = {
   },
 };
 
-const withMDX = require("@next/mdx")({
-  extension: /\.mdx?$/,
-  options: {
-    remarkPlugins: ["remark-gfm"],
-  },
-});
-module.exports = withMDX(nextConfig);
+module.exports = nextConfig;

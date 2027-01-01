@@ -41,5 +41,8 @@ next-env.d.ts
 public/images/optimized
 
 #
-# outlines
+# workbench, never shipped
 *.outline.mdx
+/ctx/
+/cache/
+/.pnpm-store/
