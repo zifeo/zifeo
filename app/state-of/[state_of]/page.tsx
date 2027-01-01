@@ -1,8 +1,10 @@
+import { JsonLd } from "@/components/json_ld";
 import {
   loadAllStateOf,
   loadStateOf,
   type StateOfParams,
-} from "../../../content/data";
+} from "@/content/data";
+import { pageJsonLd, pageMetadata } from "@/content/seo";
 
 export const dynamic = "force-static";
 
@@ -15,31 +17,17 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: StateOfParams) {
-  const { state_of } = await params;
-  const { frontmatter } = await loadStateOf(state_of);
-  const { title, description } = frontmatter;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/state-of/${state_of}`,
-    },
-    openGraph: {
-      type: "article",
-      title,
-      description,
-      url: `/state-of/${state_of}`,
-    },
-  };
+  return pageMetadata(await loadStateOf((await params).state_of));
 }
 
 export default async function StateOf({ params }: StateOfParams) {
   const { state_of } = await params;
-  const { frontmatter, content } = await loadStateOf(state_of);
+  const item = await loadStateOf(state_of);
+  const { frontmatter, content } = item;
 
   return (
     <div className="flex flex-col gap-8">
+      <JsonLd data={pageJsonLd(item, "dateModified")} />
       <p className="text-sm">
         <strong>States of</strong> knowledge are similar to articles, but
         periodically refreshed to accumulate knowledge. They provide opinionated

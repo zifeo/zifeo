@@ -13,7 +13,7 @@ function links(
   return pages
     .map(
       ({ frontmatter, path }) =>
-        `- [${frontmatter.title}](${siteUrl}${path}): ${frontmatter.description}`,
+        `- [${frontmatter.title}](${siteUrl}${path}/index.md): ${frontmatter.description}`,
     )
     .join("\n");
 }
@@ -29,7 +29,7 @@ export async function GET() {
 
 > ${loadSiteDescription()}
 
-Published writing on architecture, agents, Kubernetes, and systems. This file is the map. The HTML pages are the source.
+Published writing on architecture, agents, Kubernetes, and systems. This file is the map. Links point to the Markdown source, drop \`/index.md\` for the HTML page.
 
 ## Articles
 
@@ -41,6 +41,7 @@ ${links(stateOf)}
 
 ## Optional
 
+- [Feed](${siteUrl}/feed.xml): RSS feed of the articles.
 - [Sitemap](${siteUrl}/sitemap.xml): machine index of every published URL.
 `;
 

@@ -1,8 +1,10 @@
+import { JsonLd } from "@/components/json_ld";
 import {
   type ArticleParams,
   loadAllArticles,
   loadArticle,
-} from "../../../content/data";
+} from "@/content/data";
+import { pageJsonLd, pageMetadata } from "@/content/seo";
 
 export const dynamic = "force-static";
 
@@ -15,28 +17,17 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: ArticleParams) {
-  const { article } = await params;
-  const { frontmatter } = await loadArticle(article);
-  const { title, description } = frontmatter;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: `/articles/${article}`,
-    },
-    openGraph: {
-      type: "article",
-      title,
-      description,
-      url: `/articles/${article}`,
-    },
-  };
+  return pageMetadata(await loadArticle((await params).article));
 }
 
 export default async function Article({ params }: ArticleParams) {
   const { article } = await params;
-  const { content } = await loadArticle(article);
+  const item = await loadArticle(article);
 
-  return <article>{content}</article>;
+  return (
+    <>
+      <JsonLd data={pageJsonLd(item, "datePublished")} />
+      <article>{item.content}</article>
+    </>
+  );
 }

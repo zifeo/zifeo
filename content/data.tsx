@@ -6,6 +6,7 @@ import { renderMDX } from "@/mdx-components";
 
 export interface Item<F> {
   content: React.ReactElement;
+  source: string;
   frontmatter: F;
   slug: string;
   path: string;
@@ -41,6 +42,7 @@ const load =
 
     return {
       content,
+      source,
       frontmatter,
       slug,
       path: `/${folder}/${slug}`,

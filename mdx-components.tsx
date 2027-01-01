@@ -101,7 +101,7 @@ export async function renderMDX<T>(
       rehypeKatex,
       rehypeSlug,
       [rehypeAutolinkHeadings, { behaviour: "wrap" }],
-      [rehypePrettyCode, { theme: "github-light" }],
+      [rehypePrettyCode, { theme: "github-light-default" }],
     ],
   });
 
